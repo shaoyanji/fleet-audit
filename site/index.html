@@ -44,8 +44,9 @@ footer { max-width:980px; margin:auto; padding:1.2rem; color:var(--dim); border-
 <main>
 <h2>Sample findings</h2>
 <table><tr><th>Finding</th><th>Posture</th><th>Evidence</th></tr>
-<tr><td>missing gate</td><td class="fail">xun ☴</td><td>outcome=done without gate</td></tr>
-<tr><td>stale claim</td><td class="fail">kan ☵</td><td>claims path absent at HEAD</td></tr>
+<tr><td>missing gate</td><td class="fail">kan ☵</td><td>outcome=done without gate (li-&gt;kan)</td></tr>
+<tr><td>stale claim</td><td class="fail">kan ☵</td><td>claims path absent in repo (forces dui)</td></tr>
+<tr><td>overlapping live claims</td><td class="fail">xun ☴</td><td>two in_progress events claim the same path prefix</td></tr>
 <tr><td>grounded turn</td><td class="pass">li ☲</td><td>commit + gate recorded</td></tr></table>
 <p><code>[bagua:xun:011:3:typed-claim:tension]</code></p>
 <h2>Bagua tags are greppable</h2>

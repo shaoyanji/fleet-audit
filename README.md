@@ -14,8 +14,20 @@ Audit fleet agent turns, claims and notes against inventory with Bagua posture o
 ## Quick start
 
 ```bash
-go test ./...
+go build -o fleet-audit .
+./fleet-audit run --events events.ndjson --notes notes.json \
+    --inventory inventory.toml --repo . [--json] [--html report.html]
+./fleet-audit explain [bagua-name]
+go vet ./... && go test ./... -count=1
 ```
+
+All inputs are optional. Exit code is 0 when there is no `tension` and no
+`schema_error`, 1 otherwise, 2 on usage errors. Findings: `missing_evidence`
+(kan, li->kan downgrade), `stale_claim` (kan, forces dui), `tension` (xun),
+`schema_error` (kan), `ungrounded` (kun, advisory, does not change the overall
+posture). Overall posture uses fan-in precedence; with nothing to inspect it is
+kan. Note: the oracle byte follows the formula, so a holding `li` is
+5 + 64 + 128 = 197, not the `5` shown in the SPEC example JSON.
 
 See [`docs/`](docs/) for endpoints and architecture, [`SPEC.md`](SPEC.md) for the
 reviewed build spec, and the [live demo](https://shaoyanji.github.io/fleet-audit/).

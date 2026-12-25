@@ -1,0 +1,13 @@
+# fleet
+title = "x"
+[hosts.alpha]
+status = "active"  # inline
+arch = "x86_64-linux"
+role = "builder # not a comment"
+
+[hosts."beta.local"]
+status = 'retired'
+other = 1
+
+[services.web]
+status = "ignored"

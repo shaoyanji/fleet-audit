@@ -1,0 +1,3 @@
+[{"id":"n1","status":"ACTIVE","refs":["file.go:1"]},
+ {"id":"n2","status":"ACTIVE"},
+ {"id":"n3","status":"REJECTED"}]

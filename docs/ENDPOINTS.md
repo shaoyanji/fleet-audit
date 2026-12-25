@@ -8,5 +8,6 @@
 | local queue | `~/.local/state/agent-turns/queue.jsonl` | NDJSON events |
 | xs store HTTP | `GET /` topic=`agent.turns` / `agent.notes` | NDJSON/SSE frames |
 
-fleet-audit takes exported files (or curls them itself only when `--turns-url`
-is given and reachable); it is offline-first so CI needs no secrets.
+fleet-audit reads exported files only (`--events`, `--notes`, `--inventory`,
+`--repo`) and makes no network calls; export from the endpoints above with your
+own tooling. It is offline-first so CI needs no secrets.

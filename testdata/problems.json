@@ -1,0 +1,7 @@
+[
+ {"source":"a","subject":"s1","outcome":"done","claims":["cmd/main.go"],"commits":["8d27345"]},
+ {"source":"a","subject":"s2","outcome":"done","claims":["gone/file.go"],"commits":["abcdef1"],"checks":"go vet ok"},
+ {"source":"b","subject":"s3","outcome":"in_progress","claims":["pkg/"]},
+ {"source":"c","subject":"s4","outcome":"in_progress","claims":["pkg/x/y.go"]},
+ {"subject":"nosource","outcome":"done"}
+]
